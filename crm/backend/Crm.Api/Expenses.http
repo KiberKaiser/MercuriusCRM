@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:5080
+@token = replace-with-a-workspace-jwt
+@expenseId = replace-with-an-expense-id
+
+### List all workspace expenses
+GET {{baseUrl}}/api/expenses
+Authorization: Bearer {{token}}
+
+### Filter expenses for an accountant export
+GET {{baseUrl}}/api/expenses?from=2026-12-01&to=2026-12-31&category=Software
+Authorization: Bearer {{token}}
+
+### Record an expense linked to a project
+POST {{baseUrl}}/api/expenses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "projectId": "replace-with-a-project-id",
+  "description": "Cloud hosting",
+  "category": "Software",
+  "amountCents": 2499,
+  "currency": "USD",
+  "spentOn": "2026-12-06"
+}
+
+### Delete an expense
+DELETE {{baseUrl}}/api/expenses/{{expenseId}}
+Authorization: Bearer {{token}}
+
+### Invalid date-range request returns 400
+GET {{baseUrl}}/api/expenses?from=2026-12-31&to=2026-12-01
+Authorization: Bearer {{token}}

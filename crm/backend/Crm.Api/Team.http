@@ -1,0 +1,26 @@
+@baseUrl = http://localhost:5080
+@token = replace-with-a-workspace-owner-jwt
+@memberId = replace-with-a-team-member-id
+
+### Change a member's login and password (password is optional)
+PATCH {{baseUrl}}/api/team/{{memberId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "login": "updated-executor",
+  "password": "NewSecurePassword123!"
+}
+
+### Change only a member's login
+PATCH {{baseUrl}}/api/team/{{memberId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "login": "updated-executor"
+}
+
+### Remove a member and revoke workspace access
+DELETE {{baseUrl}}/api/team/{{memberId}}
+Authorization: Bearer {{token}}

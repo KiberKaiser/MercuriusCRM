@@ -1,0 +1,11 @@
+node_modules/
+dist/
+bin/
+obj/
+backend/Crm.Api/App_Data/*
+!backend/Crm.Api/App_Data/.gitkeep
+*.user
+*.suo
+.env
+.env.*
+!.env.example

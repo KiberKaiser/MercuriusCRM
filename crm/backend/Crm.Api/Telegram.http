@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:5080
+@token = replace-with-a-workspace-jwt
+@projectId = replace-with-a-project-id
+@conversationId = replace-with-a-telegram-conversation-id
+@botToken = replace-with-a-BotFather-token
+
+### Get the current workspace Telegram bot status
+GET {{baseUrl}}/api/telegram/bot
+Authorization: Bearer {{token}}
+
+### Configure or replace the workspace Telegram bot
+PUT {{baseUrl}}/api/telegram/bot
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "botToken": "{{botToken}}"
+}
+
+### Get Telegram status for a project
+GET {{baseUrl}}/api/projects/{{projectId}}/telegram
+Authorization: Bearer {{token}}
+
+### Create a one-time client connection link
+POST {{baseUrl}}/api/projects/{{projectId}}/telegram/connect
+Authorization: Bearer {{token}}
+
+### Disconnect Telegram from a project
+DELETE {{baseUrl}}/api/projects/{{projectId}}/telegram
+Authorization: Bearer {{token}}
+
+### Remove the workspace Telegram bot
+DELETE {{baseUrl}}/api/telegram/bot
+Authorization: Bearer {{token}}
+
+### List registered Telegram customers with an active conversation
+GET {{baseUrl}}/api/telegram/conversations
+Authorization: Bearer {{token}}
+
+### Read messages in a Telegram customer conversation
+GET {{baseUrl}}/api/telegram/conversations/{{conversationId}}/messages
+Authorization: Bearer {{token}}
+
+### Reply to a Telegram customer
+POST {{baseUrl}}/api/telegram/conversations/{{conversationId}}/messages
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Дякуємо за повідомлення. Ми скоро вам відповімо."
+}
+
+### Set an optional conversation label
+PATCH {{baseUrl}}/api/telegram/conversations/{{conversationId}}/label
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "label": "Постійний клієнт"
+}
